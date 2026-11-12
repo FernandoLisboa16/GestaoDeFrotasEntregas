@@ -23,17 +23,17 @@ function validarVeiculo(req, res, next) {
 
 //Para validar cadastro e atualização de Motoristas
 function validarMotorista(req, res, next) {
-    const { nome, cnpj, classe } = req.body || {};
+    const { nome, cnh, classe } = req.body || {};
 
-    // Verifica se nome e CNPJ obrigatórios constam no payload
-    if (!nome || !cnpj) {
-        return res.status(400).json({ erro: 'Os campos nome e cnpj são obrigatórios.' });
+    // Verifica se nome e CNH obrigatórios constam no payload
+    if (!nome || !cnh) {
+        return res.status(400).json({ erro: 'Os campos nome e cnh são obrigatórios.' });
     }
 
-    // Valida o tamanho exato de 12 dígitos numéricos definido na tabela Motoristas
-    const cnpjLimpo = String(cnpj).replace(/\D/g, '');
-    if (cnpjLimpo.length !== 12) {
-        return res.status(400).json({ erro: 'O CNPJ deve conter exatamente 12 números.' });
+    // Valida o tamanho exato de 11 dígitos numéricos definido na tabela Motoristas
+    const cnhLimpo = String(cnh).replace(/\D/g, '');
+    if (cnhLimpo.length !== 11) {
+        return res.status(400).json({ erro: 'O CNH deve conter exatamente 11 números.' });
     }
 
     // Valida o ENUM de classe de habilitação caso seja informado

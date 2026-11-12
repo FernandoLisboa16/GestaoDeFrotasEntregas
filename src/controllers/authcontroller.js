@@ -4,7 +4,7 @@ let motorista = [];
 let manutencoes = [];
 let rotas = [];
 let idVeiculoCounter = 1;
-let cnpj = [];
+let cnh = [];
 let idMotoristaCounter = 1;
 let nome = [];
 
@@ -33,19 +33,19 @@ module.exports = {
     },
     // Cadastro de Motorista (POST) com validação de payloac
     criarMotorista(req, res) {
-        const { nome, cnpj, classe } = req.body;
+        const { nome, cnh, classe } = req.body;
 
-        if (!nome || !cnpj || !classe) {
-            return res.status(400).json({ erro: 'Nome, CNPJ e classe são obrigatórios.' });
+        if (!nome || !cnh || !classe) {
+            return res.status(400).json({ erro: 'Nome, CNH e classe são obrigatórios.' });
         }
-        if (cnpj.length !== 12) {
-            return res.status(400).json({ erro: 'O CNPJ deve conter exatamente 12 numeros.' });
+        if (cnh.length !== 11) {
+            return res.status(400).json({ erro: 'O CNH deve conter exatamente 12 numeros.' });
         }
 
         const novoMotorista = {
             idMotorista: idMotoristaCounter++,
             nome,
-            cnpj,
+            cnh,
             classe: classe || 'A' // Default
         };
 
