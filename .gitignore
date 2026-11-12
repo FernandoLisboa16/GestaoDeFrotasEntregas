@@ -1,0 +1,10 @@
+# Ignora a pasta de dependências do Node.js
+node_modules/
+
+# Ignora variáveis de ambiente locais
+.env
+
+# Ignora arquivos temporários do sistema Linux/macOS
+.DS_Store
+*.swp
+
