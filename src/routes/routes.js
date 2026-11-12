@@ -3,12 +3,18 @@ const router = express.Router();
 const controller = require('../controllers/authcontroller');
 const validarJWT = require('../middlewares/validarJWT');
 
-// Rotas de Veículos
+// Rotas de veículos
 router.post('/veiculos', controller.criarVeiculo); // Em produção, adicione validarJWT
 router.get('/veiculos', controller.listarVeiculos);
 router.get('/veiculos/:id', controller.buscarVeiculoPorId);
-router.post('/motorista', controller.criarMotorista); // Em produção, adicione validarJWT
+router.put('/veiculos/:id', controller.atualizarVeiculo); // Corrigido de post para put
+router.delete('/veiculos/:id', controller.deletarVeiculo);
+
+// Rotas de motorista
+router.post('/motorista', controller.criarMotorista);
 router.get('/motorista', controller.listarMotorista);
 router.get('/motorista/:id', controller.buscarMotoristaPorId);
+router.put('/motorista/:id', controller.atualizarMotorista);
+router.delete('/motorista/:id', controller.deletarMotorista);
 
 module.exports = router;

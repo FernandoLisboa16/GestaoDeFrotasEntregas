@@ -128,7 +128,7 @@ module.exports = {
 
     // READ: Consulta de Motoristas (GET) com Query Parameters
     listarMotorista(req, res) {
-        const { classe } = req.query; // Corrigido de 'status' para 'classe' para corresponder ao filtro abaixo
+        const { classe } = req.query;
         if (classe) {
             const filtrados = motorista.filter(m => m.classe === classe.toUpperCase());
             return res.status(200).json(filtrados);
