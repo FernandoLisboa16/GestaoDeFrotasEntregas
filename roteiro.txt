@@ -1,0 +1,139 @@
+# Roteiro de Apresentacao e Validacao — 1a Sprint (Gestao de Frotas e Entregas)
+
+**Projeto:** Sistema de Gestao de Frotas e Entregas  
+**Integrantes:** Caroline Sagaes Melo e Fernando da Silva Lisboa  
+**Porta de Homologacao:** 3012  
+**Ambiente:** Linux Debian / Node.js / Express  
+
+---
+
+## Etapa 1: Inicializacao da Infraestrutura e Arquitetura
+
+### [O QUE FALAR / EXPLICAR]
+> *"Bom dia, professor. Nosso projeto e o Sistema de Gestao de Frotas e Entregas, construido em Node.js com o framework Express operando na porta 3012. Para esta primeira Sprint, organizamos o codigo separando as responsabilidades em camadas: o arquivo `routes.js` gerencia o mapeamento das rotas RESTful, o `authcontroller.js` concentra as regras de negocio e o armazenamento em memoria com contadores sequenciais de ID, e a pasta `middlewares` isola as validacoes de payload e a autenticacao via token JWT. Vamos listar a estrutura de diretorios e inicializar o servidor em segundo plano."*
+
+### [COMANDO NO TERMINAL]
+```bash
+# (Opcional) Exibe a arvore de diretorios e arquivos ativos do projeto ignorando dependencias pesadas
+find . -maxdepth 3 -not -path '*/.*' -not -path './node_modules*'
+
+# Encerra qualquer instancia antiga do Node.js do usuario para liberar a porta 3012
+fuser -k 3012/tcp
+
+# Inicializa o servidor principal em segundo plano (background)
+node server.js &
+```
+
+### Explicacao Tecnica
+O comando `find` audita a organizacao modular exigida na especificacao do projeto. Em seguida, o `killall` garante que a porta **3012** esteja livre de processos zumbis antes de invocar o `node server.js &`, que executa o interpretador de forma assincrona mantendo o terminal livre para os testes de integracao.
+
+---
+
+## Etapa 2: Demonstracao Automatizada do CRUD Completo (Veiculos e Motoristas)
+
+### [O QUE FALAR / EXPLICAR]
+> *"Para validar todas as operacoes basicas das duas entidades principais da Sprint — Veiculos e Motoristas —, desenvolvemos um script automatizado em Shell Script (`testar_api.sh`) utilizando os utilitarios `curl` e `jq`. Esse script executa o ciclo completo do CRUD: cadastra registros via POST (retornando HTTP 201), lista todos os itens, aplica filtros dinamicos na URL utilizando Query Parameters (`?status=ATIVO` e `?classe=D`), busca registros especificos por ID, atualiza dados via PUT e realiza a exclusao via DELETE (retornando HTTP 200). Vamos rodar o script agora."*
+
+### [COMANDO NO TERMINAL]
+```bash
+# Dispara a bateria completa de testes
+./testar_api.sh
+```
+
+### Codigo Comentado do Fluxo Automatizado (`testar_api.sh`)
+```bash
+# Define a variavel de ambiente apontando para o barramento local na porta 3012
+export FROTAS_API_URL="http://localhost:3012/api"
+
+# Executa o ciclo completo para Veiculos: Cadastro (201), Listagem, Filtro Query Param, Busca por ID, Atualizacao (PUT) e Remocao (DELETE)
+cadastrar "/veiculos" '{"marca": "Ford", "placa": "ABC1234", "modelo": "Transit", "status": "ATIVO"}'
+buscar "/veiculos?status=ATIVO"
+substituir "/veiculos/2" '{"status": "ATIVO"}'
+remover "/veiculos/1"
+
+# Executa o ciclo completo para Motoristas: Cadastro (201), Filtro por Categoria (?classe=D), Atualizacao e Remocao
+cadastrar "/motorista" '{"nome": "Carlos Silva", "cnh": "12345678901", "classe": "D"}'
+buscar "/motorista?classe=D"
+substituir "/motorista/2" '{"classe": "C"}'
+remover "/motorista/1"
+```
+
+### Explicacao Tecnica
+A automacao via Shell Script encapsula as chamadas HTTP em funcoes reutilizaveis (`buscar`, `cadastrar`, `substituir`, `remover`). O utilitario `curl` envia os cabecalhos `Content-Type: application/json` e o `jq` realiza o parse visual da resposta, comprovando o cumprimento dos contratos RESTful e a filtragem em memoria via `.filter()` nos controladores.
+
+---
+
+## Etapa 3: Validacao de Payload e Tratamento de Erros HTTP (Status 400 e 404)
+
+### [O QUE FALAR / EXPLICAR]
+> *"Alem do fluxo de sucesso, implementamos barreiras de validacao para garantir a integridade dos dados. No cadastro de veiculos, exigimos campos obrigatorios e validamos se a placa possui exatamente 7 caracteres. No cadastro de motoristas, exigimos que a CNH contenha exatamente 11 digitos numericos. Caso qualquer regra seja violada, a API intercepta a requisicao e devolve o status HTTP 400 (Bad Request). Da mesma forma, ao consultar ou alterar um ID inexistente, retornamos o status HTTP 404 (Not Found). Vamos executar esses testes de excecao agora."*
+
+### [COMANDO NO TERMINAL]
+```bash
+# 1. Teste de Erro 400 (Bad Request): Tenta cadastrar veiculo com placa fora do padrao de 7 caracteres
+curl -s -X POST http://localhost:3012/api/veiculos -H "Content-Type: application/json" -d '{"marca":"Volvo","placa":"123","modelo":"FH540"}' | jq .
+
+# 2. Teste de Erro 400 (Bad Request): Tenta cadastrar motorista com CNH invalida (menos de 11 digitos)
+curl -s -X POST http://localhost:3012/api/motorista -H "Content-Type: application/json" -d '{"nome":"Teste","cnh":"12345","classe":"A"}' | jq .
+
+# 3. Teste de Erro 404 (Not Found): Tenta buscar um veiculo com ID inexistente
+curl -s http://localhost:3012/api/veiculos/999 | jq .
+
+# 4. Teste de Erro 404 (Not Found): Tenta buscar um motorista com ID inexistente
+curl -s http://localhost:3012/api/motorista/999 | jq .
+```
+
+### Respostas Esperadas no Terminal
+```json
+{
+  "erro": "A placa deve conter exatamente 7 caracteres."
+}
+```
+```json
+{
+  "erro": "A CNH deve conter exatamente 11 números."
+}
+```
+```json
+{
+  "erro": "Veículo não encontrado."
+}
+```
+```json
+{
+  "erro": "Motorista não encontrado."
+}
+```
+
+### Explicacao Tecnica
+O tratamento defensivo nos metodos do `authcontroller.js` utiliza condicionais restritivas antes de manipular os arrays em memoria. A verificacao de `.length !== 7` para placas e `.length !== 11` para CNH interrompe o processamento com `return res.status(400)`, impedindo a poluicao da base de dados. Ja o metodo `.find()` seguido da checagem de nulidade garante o retorno semântico `404 Not Found` quando o recurso solicitado nao existe.
+
+---
+
+## Etapa 4: Encerramento e Proximos Passos
+
+### [O QUE FALAR / EXPLICAR]
+> *"Com isso concluimos a demonstracao da 1a Sprint. Para a proxima etapa do cronograma, vamos integrar os modulos de Rotas de Entrega e Manutencoes, ativar a protecao via token JWT nas rotas privadas e unificar toda a saida dos testes no arquivo oficial de auditoria `resultado_execucao.log`. Obrigado."*
+
+---
+
+## Etapa 5: Auditoria de Infraestrutura, Seguranca e Versionamento (Diferenciais Tecnicos)
+
+### [O QUE FALAR / EXPLICAR]
+> *"Para finalizar, destacamos tres pilares tecnicos implementados para garantir a estabilidade e a governanca do projeto. Primeiro, a padronizacao e seguranca na camada de entrada: ativamos o middleware `cors()` no `server.js` para permitir futuras integracoes externas e aplicamos sanitizacao com `.toUpperCase()` nos status e categorias para evitar falhas de consulta por diferenca de caixa alta ou baixa. Segundo, o controle de processos no Linux Debian, utilizando `ps aux` para auditar o PID do servidor ativo em segundo plano e encerrar a execucao de forma limpa. Por fim, mantemos o versionamento no GitHub com commits equilibrados entre os dois integrantes da dupla, conforme exige o cronograma da disciplina."*
+
+### [COMANDO NO TERMINAL]
+```bash
+# 1. Audita o historico recente do Git comprovando os commits equilibrados entre os dois integrantes
+git log -n 6 --oneline --format="%h - %an: %s"
+
+# 2. Localiza o processo ativo do servidor Node.js na memoria do Linux Debian e exibe seu PID
+ps aux | grep "node server.js" | grep -v grep
+
+# 3. (Opcional - Apenas ao encerrar a apresentacao) Derruba o servidor de forma controlada liberando a porta 3012
+fuser -k 3012/tcp
+```
+
+### Explicacao Tecnica
+A utilizacao do `cors()` habilita o compartilhamento de recursos entre origens diferentes (Cross-Origin Resource Sharing), preparando a API RESTful para o consumo por clientes web externos. Na camada de controle, a normalizacao com `.toUpperCase()` assegura consistencia na comparacao de strings durante os filtros via Query Parameters. No ambito de infraestrutura Debian, o encadeamento `ps aux | grep` filtra a tabela de processos do Kernel para identificar o identificador unico (PID) da aplicacao em execucao, permitindo o gerenciamento seguro do ciclo de vida do servidor na porta **3012**.
+
