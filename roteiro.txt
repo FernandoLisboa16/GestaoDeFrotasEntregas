@@ -95,10 +95,10 @@ O tratamento defensivo nos metodos de criacao e atualizacao do `authcontroller.j
 
 ---
 
-## Etapa 4: Encerramento e Proximos Passos
+## Etapa 3: Encerramento e Proximos Passos
 
 ### [O QUE FALAR / EXPLICAR]
-> *"Com isso concluimos a demonstracao da 1a Sprint. Para a proxima etapa do cronograma, vamos integrar os modulos de Rotas de Entrega e Manutencoes, ativar a protecao via token JWT nas rotas privadas e unificar toda a saida dos testes no arquivo oficial de auditoria `resultado_execucao.log`. Obrigado."*
+> *"Com isso concluimos a demonstracao da 0a Sprint. Para a proxima etapa do cronograma, vamos integrar os modulos de Rotas de Entrega e Manutencoes, ativar a protecao via token JWT nas rotas privadas e unificar toda a saida dos testes no arquivo oficial de auditoria `resultado_execucao.log`. Obrigado."*
 
 ---
 
@@ -122,3 +122,9 @@ fuser -k 3012/tcp
 ### Explicacao Tecnica
 A utilizacao do `cors()` habilita o compartilhamento de recursos entre origens diferentes (Cross-Origin Resource Sharing), preparando a API RESTful para o consumo por clientes web externos. Na camada de controle, a normalizacao com `.toUpperCase()` assegura consistencia na comparacao de strings durante os filtros via Query Parameters. No ambito de infraestrutura Debian, o encadeamento `ps aux | grep` filtra a tabela de processos do Kernel para identificar o identificador unico (PID) da aplicacao em execucao, permitindo o gerenciamento seguro do ciclo de vida do servidor na porta **3012**.
 
+---
+
+## Etapa 4: Encerramento e Proximos Passos
+
+### [O QUE FALAR / EXPLICAR]
+> *"Com isso concluimos a demonstracao da 1a Sprint. Para a proxima etapa do cronograma, vamos integrar os modulos de Rotas de Entrega e Manutencoes, ativar a protecao via token JWT nas rotas privadas e unificar toda a saida dos testes no arquivo oficial de auditoria `resultado_execucao.log`. Obrigado."*

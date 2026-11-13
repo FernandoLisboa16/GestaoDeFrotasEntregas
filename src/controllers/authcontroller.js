@@ -27,6 +27,11 @@ module.exports = {
             return res.status(400).json({ erro: 'A placa deve conter exatamente 7 caracteres.' });
         }
 
+	const statusPermitidos = ['ATIVO', 'INATIVO', 'MANUTENÇÃO', 'MANUTENCAO'];
+	if (status && !statusPermitidos.includes(String(status).trim().toUpperCase())) {
+    	   return res.status(400).json({ erro: 'Status inválido. Use apenas: ATIVO, MANUTENÇÃO ou INATIVO.' });
+	}
+
         const novoVeiculo = {
             idVeiculo: idVeiculoCounter++,
             marca,
@@ -84,10 +89,14 @@ module.exports = {
             veiculos[index].placa = placa;
         }
         if (modelo) veiculos[index].modelo = modelo;
-        if (status) veiculos[index].status = status.toUpperCase();
+	   if (status) {
+    		const statusPermitidos = ['ATIVO', 'INATIVO', 'MANUTENÇÃO', 'MANUTENCAO'];
+    		if (!statusPermitidos.includes(String(status).trim().toUpperCase())) {
+        		return res.status(400).json({ erro: 'Status inválido. Use apenas: ATIVO, MANUTENÇÃO ou INATIVO.' });
+    		}
+    		veiculos[index].status = status.toUpperCase();
+	}
 
-        return res.status(200).json(veiculos[index]);
-    },
 
     deletarVeiculo(req, res) {
         const id = parseInt(req.params.id, 10);
