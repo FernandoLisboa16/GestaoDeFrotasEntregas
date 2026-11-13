@@ -66,47 +66,32 @@ A automacao via Shell Script encapsula as chamadas HTTP em funcoes reutilizaveis
 ## Etapa 3: Validacao de Payload e Tratamento de Erros HTTP (Status 400 e 404)
 
 ### [O QUE FALAR / EXPLICAR]
-> *"Alem do fluxo de sucesso, implementamos barreiras de validacao para garantir a integridade dos dados. No cadastro de veiculos, exigimos campos obrigatorios e validamos se a placa possui exatamente 7 caracteres. No cadastro de motoristas, exigimos que a CNH contenha exatamente 11 digitos numericos. Caso qualquer regra seja violada, a API intercepta a requisicao e devolve o status HTTP 400 (Bad Request). Da mesma forma, ao consultar ou alterar um ID inexistente, retornamos o status HTTP 404 (Not Found). Vamos executar esses testes de excecao agora."*
+> *"Alem do fluxo de sucesso, implementamos barreiras de validacao com expressoes regulares para garantir a integridade dos dados. No cadastro e na atualizacao de veiculos, exigimos campos obrigatorios, bloqueamos numeros no campo marca e validamos se a placa possui exatamente 7 caracteres. No modulo de motoristas, bloqueamos numeros no nome, exigimos que a CNH tenha exatamente 11 digitos numericos sem letras e restringimos a classe apenas as categorias validas de A a E. Caso qualquer regra seja violada, a API intercepta a requisicao e devolve o status HTTP 400 (Bad Request). Ja ao consultar um ID inexistente, retornamos o status HTTP 404 (Not Found). Vamos executar esses testes de excecao agora."*
 
 ### [COMANDO NO TERMINAL]
 ```bash
-# 1. Teste de Erro 400 (Bad Request): Tenta cadastrar veiculo com placa fora do padrao de 7 caracteres
+# 1. Erro 400: Tenta cadastrar veiculo com numero na marca
+curl -s -X POST http://localhost:3012/api/veiculos -H "Content-Type: application/json" -d '{"marca":"Ford 123","placa":"ABC1234","modelo":"Transit"}' | jq .
+
+# 2. Erro 400: Tenta cadastrar veiculo com placa fora do padrao de 7 caracteres
 curl -s -X POST http://localhost:3012/api/veiculos -H "Content-Type: application/json" -d '{"marca":"Volvo","placa":"123","modelo":"FH540"}' | jq .
 
-# 2. Teste de Erro 400 (Bad Request): Tenta cadastrar motorista com CNH invalida (menos de 11 digitos)
-curl -s -X POST http://localhost:3012/api/motorista -H "Content-Type: application/json" -d '{"nome":"Teste","cnh":"12345","classe":"A"}' | jq .
+# 3. Erro 400: Tenta cadastrar motorista com numero no nome
+curl -s -X POST http://localhost:3012/api/motorista -H "Content-Type: application/json" -d '{"nome":"Carlos 123","cnh":"12345678901","classe":"B"}' | jq .
 
-# 3. Teste de Erro 404 (Not Found): Tenta buscar um veiculo com ID inexistente
+# 4. Erro 400: Tenta cadastrar motorista com letra na CNH
+curl -s -X POST http://localhost:3012/api/motorista -H "Content-Type: application/json" -d '{"nome":"Carlos Silva","cnh":"1234567890A","classe":"B"}' | jq .
+
+# 5. Erro 400: Tenta cadastrar motorista com numero na classe
+curl -s -X POST http://localhost:3012/api/motorista -H "Content-Type: application/json" -d '{"nome":"Carlos Silva","cnh":"12345678901","classe":"2"}' | jq .
+
+# 6. Erro 404: Tenta buscar um veiculo e um motorista com IDs inexistentes
 curl -s http://localhost:3012/api/veiculos/999 | jq .
-
-# 4. Teste de Erro 404 (Not Found): Tenta buscar um motorista com ID inexistente
 curl -s http://localhost:3012/api/motorista/999 | jq .
 ```
 
-### Respostas Esperadas no Terminal
-```json
-{
-  "erro": "A placa deve conter exatamente 7 caracteres."
-}
-```
-```json
-{
-  "erro": "A CNH deve conter exatamente 11 números."
-}
-```
-```json
-{
-  "erro": "Veículo não encontrado."
-}
-```
-```json
-{
-  "erro": "Motorista não encontrado."
-}
-```
-
 ### Explicacao Tecnica
-O tratamento defensivo nos metodos do `authcontroller.js` utiliza condicionais restritivas antes de manipular os arrays em memoria. A verificacao de `.length !== 7` para placas e `.length !== 11` para CNH interrompe o processamento com `return res.status(400)`, impedindo a poluicao da base de dados. Ja o metodo `.find()` seguido da checagem de nulidade garante o retorno semântico `404 Not Found` quando o recurso solicitado nao existe.
+O tratamento defensivo nos metodos de criacao e atualizacao do `authcontroller.js` utiliza expressoes regulares como `/\d/.test()` para barrar digitos em campos textuais (`marca` e `nome`), `/^\d{11}$/` para garantir uma CNH estritamente numerica e `/^[A-E]$/i` para validar a categoria de habilitacao. Essas checagens interrompem a execucao com `return res.status(400)` antes de gravar qualquer dado em memoria, enquanto a busca por IDs inexistentes retorna semanticamente `404 Not Found`.
 
 ---
 
