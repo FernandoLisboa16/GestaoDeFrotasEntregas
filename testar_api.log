@@ -1,0 +1,590 @@
+[H[J[3J==========================
+=== TESTES DE VEÍCULOS ===
+==========================
+
+
+==============================
+== TESTE DE CADASTRO (POST) ==
+==============================
+
+
+>> POST http://localhost:3012/api/veiculos
+{
+  "idVeiculo": 13,
+  "marca": "Ford",
+  "placa": "ABC1234",
+  "modelo": "Transit",
+  "status": "ATIVO"
+}
+
+
+>> POST http://localhost:3012/api/veiculos
+{
+  "idVeiculo": 14,
+  "marca": "Fiat",
+  "placa": "XYZ9876",
+  "modelo": "Fiorino",
+  "status": "MANUTENCAO"
+}
+
+
+========================================
+=== TESTE DE BUSCA DE VEICULOS (GET) ===
+========================================
+
+
+>> GET http://localhost:3012/api/veiculos
+[
+  {
+    "idVeiculo": 2,
+    "marca": "Fiat",
+    "placa": "XYZ9876",
+    "modelo": "Fiorino",
+    "status": "ATIVO"
+  },
+  {
+    "idVeiculo": 3,
+    "marca": "Ford",
+    "placa": "ABC1234",
+    "modelo": "Transit",
+    "status": "ATIVO"
+  },
+  {
+    "idVeiculo": 4,
+    "marca": "Fiat",
+    "placa": "XYZ9876",
+    "modelo": "Fiorino",
+    "status": "MANUTENCAO"
+  },
+  {
+    "idVeiculo": 5,
+    "marca": "Ford",
+    "placa": "ABC1234",
+    "modelo": "Transit",
+    "status": "ATIVO"
+  },
+  {
+    "idVeiculo": 6,
+    "marca": "Fiat",
+    "placa": "XYZ9876",
+    "modelo": "Fiorino",
+    "status": "MANUTENCAO"
+  },
+  {
+    "idVeiculo": 7,
+    "marca": "Ford",
+    "placa": "ABC1234",
+    "modelo": "Transit",
+    "status": "ATIVO"
+  },
+  {
+    "idVeiculo": 8,
+    "marca": "Fiat",
+    "placa": "XYZ9876",
+    "modelo": "Fiorino",
+    "status": "MANUTENCAO"
+  },
+  {
+    "idVeiculo": 9,
+    "marca": "Ford",
+    "placa": "ABC1234",
+    "modelo": "Transit",
+    "status": "ATIVO"
+  },
+  {
+    "idVeiculo": 10,
+    "marca": "Fiat",
+    "placa": "XYZ9876",
+    "modelo": "Fiorino",
+    "status": "MANUTENCAO"
+  },
+  {
+    "idVeiculo": 11,
+    "marca": "Ford",
+    "placa": "ABC1234",
+    "modelo": "Transit",
+    "status": "ATIVO"
+  },
+  {
+    "idVeiculo": 12,
+    "marca": "Fiat",
+    "placa": "XYZ9876",
+    "modelo": "Fiorino",
+    "status": "MANUTENCAO"
+  },
+  {
+    "idVeiculo": 13,
+    "marca": "Ford",
+    "placa": "ABC1234",
+    "modelo": "Transit",
+    "status": "ATIVO"
+  },
+  {
+    "idVeiculo": 14,
+    "marca": "Fiat",
+    "placa": "XYZ9876",
+    "modelo": "Fiorino",
+    "status": "MANUTENCAO"
+  }
+]
+
+
+>> GET http://localhost:3012/api/veiculos?status=ATIVO
+[
+  {
+    "idVeiculo": 2,
+    "marca": "Fiat",
+    "placa": "XYZ9876",
+    "modelo": "Fiorino",
+    "status": "ATIVO"
+  },
+  {
+    "idVeiculo": 3,
+    "marca": "Ford",
+    "placa": "ABC1234",
+    "modelo": "Transit",
+    "status": "ATIVO"
+  },
+  {
+    "idVeiculo": 5,
+    "marca": "Ford",
+    "placa": "ABC1234",
+    "modelo": "Transit",
+    "status": "ATIVO"
+  },
+  {
+    "idVeiculo": 7,
+    "marca": "Ford",
+    "placa": "ABC1234",
+    "modelo": "Transit",
+    "status": "ATIVO"
+  },
+  {
+    "idVeiculo": 9,
+    "marca": "Ford",
+    "placa": "ABC1234",
+    "modelo": "Transit",
+    "status": "ATIVO"
+  },
+  {
+    "idVeiculo": 11,
+    "marca": "Ford",
+    "placa": "ABC1234",
+    "modelo": "Transit",
+    "status": "ATIVO"
+  },
+  {
+    "idVeiculo": 13,
+    "marca": "Ford",
+    "placa": "ABC1234",
+    "modelo": "Transit",
+    "status": "ATIVO"
+  }
+]
+
+
+>> GET http://localhost:3012/api/veiculos/1
+{
+  "erro": "Veículo não encontrado."
+}
+
+
+=====================================================
+=== SUBSTITUIÇÂO DE INFORMAÇÔES DE VEICULOS (PUT) ===
+=====================================================
+
+
+>> PUT http://localhost:3012/api/veiculos/2
+{
+  "idVeiculo": 2,
+  "marca": "Fiat",
+  "placa": "XYZ9876",
+  "modelo": "Fiorino",
+  "status": "ATIVO"
+}
+
+
+=============================================
+=== TESTE DE REMOÇÃO DE VEICULOS (DELETE) ===
+=============================================
+
+
+>> DELETE http://localhost:3012/api/veiculos/1
+{
+  "erro": "Veículo não encontrado."
+}
+
+
+>> GET http://localhost:3012/api/veiculos
+[
+  {
+    "idVeiculo": 2,
+    "marca": "Fiat",
+    "placa": "XYZ9876",
+    "modelo": "Fiorino",
+    "status": "ATIVO"
+  },
+  {
+    "idVeiculo": 3,
+    "marca": "Ford",
+    "placa": "ABC1234",
+    "modelo": "Transit",
+    "status": "ATIVO"
+  },
+  {
+    "idVeiculo": 4,
+    "marca": "Fiat",
+    "placa": "XYZ9876",
+    "modelo": "Fiorino",
+    "status": "MANUTENCAO"
+  },
+  {
+    "idVeiculo": 5,
+    "marca": "Ford",
+    "placa": "ABC1234",
+    "modelo": "Transit",
+    "status": "ATIVO"
+  },
+  {
+    "idVeiculo": 6,
+    "marca": "Fiat",
+    "placa": "XYZ9876",
+    "modelo": "Fiorino",
+    "status": "MANUTENCAO"
+  },
+  {
+    "idVeiculo": 7,
+    "marca": "Ford",
+    "placa": "ABC1234",
+    "modelo": "Transit",
+    "status": "ATIVO"
+  },
+  {
+    "idVeiculo": 8,
+    "marca": "Fiat",
+    "placa": "XYZ9876",
+    "modelo": "Fiorino",
+    "status": "MANUTENCAO"
+  },
+  {
+    "idVeiculo": 9,
+    "marca": "Ford",
+    "placa": "ABC1234",
+    "modelo": "Transit",
+    "status": "ATIVO"
+  },
+  {
+    "idVeiculo": 10,
+    "marca": "Fiat",
+    "placa": "XYZ9876",
+    "modelo": "Fiorino",
+    "status": "MANUTENCAO"
+  },
+  {
+    "idVeiculo": 11,
+    "marca": "Ford",
+    "placa": "ABC1234",
+    "modelo": "Transit",
+    "status": "ATIVO"
+  },
+  {
+    "idVeiculo": 12,
+    "marca": "Fiat",
+    "placa": "XYZ9876",
+    "modelo": "Fiorino",
+    "status": "MANUTENCAO"
+  },
+  {
+    "idVeiculo": 13,
+    "marca": "Ford",
+    "placa": "ABC1234",
+    "modelo": "Transit",
+    "status": "ATIVO"
+  },
+  {
+    "idVeiculo": 14,
+    "marca": "Fiat",
+    "placa": "XYZ9876",
+    "modelo": "Fiorino",
+    "status": "MANUTENCAO"
+  }
+]
+
+
+============================
+=== TESTES DE MOTORISTAS ===
+============================
+
+
+==============================
+== TESTE DE CADASTRO (POST) ==
+==============================
+
+
+>> POST http://localhost:3012/api/motorista
+{
+  "idMotorista": 13,
+  "nome": "Carlos Silva",
+  "cnh": "12345678901",
+  "classe": "D"
+}
+
+
+>> POST http://localhost:3012/api/motorista
+{
+  "idMotorista": 14,
+  "nome": "Ana Souza",
+  "cnh": "98765432109",
+  "classe": "B"
+}
+
+
+========================================
+=== TESTE DE BUSCA DE MOTORISTA (GET) ===
+========================================
+
+
+>> GET http://localhost:3012/api/motorista
+[
+  {
+    "idMotorista": 2,
+    "nome": "Ana Souza",
+    "cnh": "98765432109",
+    "classe": "C"
+  },
+  {
+    "idMotorista": 3,
+    "nome": "Carlos Silva",
+    "cnh": "12345678901",
+    "classe": "D"
+  },
+  {
+    "idMotorista": 4,
+    "nome": "Ana Souza",
+    "cnh": "98765432109",
+    "classe": "B"
+  },
+  {
+    "idMotorista": 5,
+    "nome": "Carlos Silva",
+    "cnh": "12345678901",
+    "classe": "D"
+  },
+  {
+    "idMotorista": 6,
+    "nome": "Ana Souza",
+    "cnh": "98765432109",
+    "classe": "B"
+  },
+  {
+    "idMotorista": 7,
+    "nome": "Carlos Silva",
+    "cnh": "12345678901",
+    "classe": "D"
+  },
+  {
+    "idMotorista": 8,
+    "nome": "Ana Souza",
+    "cnh": "98765432109",
+    "classe": "B"
+  },
+  {
+    "idMotorista": 9,
+    "nome": "Carlos Silva",
+    "cnh": "12345678901",
+    "classe": "D"
+  },
+  {
+    "idMotorista": 10,
+    "nome": "Ana Souza",
+    "cnh": "98765432109",
+    "classe": "B"
+  },
+  {
+    "idMotorista": 11,
+    "nome": "Carlos Silva",
+    "cnh": "12345678901",
+    "classe": "D"
+  },
+  {
+    "idMotorista": 12,
+    "nome": "Ana Souza",
+    "cnh": "98765432109",
+    "classe": "B"
+  },
+  {
+    "idMotorista": 13,
+    "nome": "Carlos Silva",
+    "cnh": "12345678901",
+    "classe": "D"
+  },
+  {
+    "idMotorista": 14,
+    "nome": "Ana Souza",
+    "cnh": "98765432109",
+    "classe": "B"
+  }
+]
+
+
+>> GET http://localhost:3012/api/motorista?classe=D
+[
+  {
+    "idMotorista": 3,
+    "nome": "Carlos Silva",
+    "cnh": "12345678901",
+    "classe": "D"
+  },
+  {
+    "idMotorista": 5,
+    "nome": "Carlos Silva",
+    "cnh": "12345678901",
+    "classe": "D"
+  },
+  {
+    "idMotorista": 7,
+    "nome": "Carlos Silva",
+    "cnh": "12345678901",
+    "classe": "D"
+  },
+  {
+    "idMotorista": 9,
+    "nome": "Carlos Silva",
+    "cnh": "12345678901",
+    "classe": "D"
+  },
+  {
+    "idMotorista": 11,
+    "nome": "Carlos Silva",
+    "cnh": "12345678901",
+    "classe": "D"
+  },
+  {
+    "idMotorista": 13,
+    "nome": "Carlos Silva",
+    "cnh": "12345678901",
+    "classe": "D"
+  }
+]
+
+
+>> GET http://localhost:3012/api/motorista/2
+{
+  "idMotorista": 2,
+  "nome": "Ana Souza",
+  "cnh": "98765432109",
+  "classe": "C"
+}
+
+
+=====================================================
+=== SUBSTITUIÇÂO DE INFORMAÇÔES DE MOTORISTA (PUT) ===
+=====================================================
+
+
+>> PUT http://localhost:3012/api/motorista/2
+{
+  "idMotorista": 2,
+  "nome": "Ana Souza",
+  "cnh": "98765432109",
+  "classe": "C"
+}
+
+
+=============================================
+=== TESTE DE REMOÇÃO DE MOTORISTA (DELETE) ===
+=============================================
+
+
+>> DELETE http://localhost:3012/api/motorista/1
+{
+  "erro": "Motorista não encontrado."
+}
+
+
+>> GET http://localhost:3012/api/motorista
+[
+  {
+    "idMotorista": 2,
+    "nome": "Ana Souza",
+    "cnh": "98765432109",
+    "classe": "C"
+  },
+  {
+    "idMotorista": 3,
+    "nome": "Carlos Silva",
+    "cnh": "12345678901",
+    "classe": "D"
+  },
+  {
+    "idMotorista": 4,
+    "nome": "Ana Souza",
+    "cnh": "98765432109",
+    "classe": "B"
+  },
+  {
+    "idMotorista": 5,
+    "nome": "Carlos Silva",
+    "cnh": "12345678901",
+    "classe": "D"
+  },
+  {
+    "idMotorista": 6,
+    "nome": "Ana Souza",
+    "cnh": "98765432109",
+    "classe": "B"
+  },
+  {
+    "idMotorista": 7,
+    "nome": "Carlos Silva",
+    "cnh": "12345678901",
+    "classe": "D"
+  },
+  {
+    "idMotorista": 8,
+    "nome": "Ana Souza",
+    "cnh": "98765432109",
+    "classe": "B"
+  },
+  {
+    "idMotorista": 9,
+    "nome": "Carlos Silva",
+    "cnh": "12345678901",
+    "classe": "D"
+  },
+  {
+    "idMotorista": 10,
+    "nome": "Ana Souza",
+    "cnh": "98765432109",
+    "classe": "B"
+  },
+  {
+    "idMotorista": 11,
+    "nome": "Carlos Silva",
+    "cnh": "12345678901",
+    "classe": "D"
+  },
+  {
+    "idMotorista": 12,
+    "nome": "Ana Souza",
+    "cnh": "98765432109",
+    "classe": "B"
+  },
+  {
+    "idMotorista": 13,
+    "nome": "Carlos Silva",
+    "cnh": "12345678901",
+    "classe": "D"
+  },
+  {
+    "idMotorista": 14,
+    "nome": "Ana Souza",
+    "cnh": "98765432109",
+    "classe": "B"
+  }
+]
+
+
+====================================
+=== TESTE CONCLUÍDO COM SUCESSO! ===
+====================================
