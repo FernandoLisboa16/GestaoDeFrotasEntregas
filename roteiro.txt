@@ -10,7 +10,8 @@
 ## Etapa 1: Inicializacao da Infraestrutura e Arquitetura
 
 ### [O QUE FALAR / EXPLICAR]
-> *"Bom dia, professor. Nosso projeto e o Sistema de Gestao de Frotas e Entregas, construido em Node.js com o framework Express operando na porta 3012. Para esta primeira Sprint, organizamos o codigo separando as responsabilidades em camadas: o arquivo `routes.js` gerencia o mapeamento das rotas RESTful, o `authcontroller.js` concentra as regras de negocio e o armazenamento em memoria com contadores sequenciais de ID, e a pasta `middlewares` isola as validacoes de payload e a autenticacao via token JWT. Vamos listar a estrutura de diretorios e inicializar o servidor em segundo plano."*
+
+*"Para testar o CRUD completo de Veiculos e Motoristas, criamos o script `testar_api.sh` usando `curl` e `jq`. Ele cadastra via POST, lista todos os registros, filtra usando Query Parameters, busca por ID, atualiza via PUT e deleta via DELETE. Vamos rodar o script agora."*
 
 ### [COMANDO NO TERMINAL]
 ```bash
@@ -25,14 +26,15 @@ node server.js &
 ```
 
 ### Explicacao Tecnica
-O comando `find` audita a organizacao modular exigida na especificacao do projeto. Em seguida, o `killall` garante que a porta **3012** esteja livre de processos zumbis antes de invocar o `node server.js &`, que executa o interpretador de forma assincrona mantendo o terminal livre para os testes de integracao.
+O comando `find` audita a organizacao modular exigida na especificacao do projeto. Em seguida, o `fuser` garante que a porta **3012** esteja livre de processos zumbis antes de invocar o `node server.js &`, que executa o interpretador de forma assincrona mantendo o terminal livre para os testes de integracao.
 
 ---
 
 ## Etapa 2: Demonstracao Automatizada do CRUD Completo (Veiculos e Motoristas)
 
 ### [O QUE FALAR / EXPLICAR]
-> *"Para validar todas as operacoes basicas das duas entidades principais da Sprint — Veiculos e Motoristas —, desenvolvemos um script automatizado em Shell Script (`testar_api.sh`) utilizando os utilitarios `curl` e `jq`. Esse script executa o ciclo completo do CRUD: cadastra registros via POST (retornando HTTP 201), lista todos os itens, aplica filtros dinamicos na URL utilizando Query Parameters (`?status=ATIVO` e `?classe=D`), busca registros especificos por ID, atualiza dados via PUT e realiza a exclusao via DELETE (retornando HTTP 200). Vamos rodar o script agora."*
+
+*"Para testar o CRUD completo de Veiculos e Motoristas, criamos o script `testar_api.sh` usando `curl` e `jq`. Ele cadastra via POST, lista todos os registros, filtra usando Query Parameters, busca por ID, atualiza via PUT e deleta via DELETE. Vamos rodar o script agora."*
 
 ### [COMANDO NO TERMINAL]
 ```bash
@@ -62,11 +64,11 @@ remover "/motorista/1"
 A automacao via Shell Script encapsula as chamadas HTTP em funcoes reutilizaveis (`buscar`, `cadastrar`, `substituir`, `remover`). O utilitario `curl` envia os cabecalhos `Content-Type: application/json` e o `jq` realiza o parse visual da resposta, comprovando o cumprimento dos contratos RESTful e a filtragem em memoria via `.filter()` nos controladores.
 
 ---
-
 ## Etapa 3: Validacao de Payload e Tratamento de Erros HTTP (Status 400 e 404)
 
 ### [O QUE FALAR / EXPLICAR]
-> *"Alem do fluxo de sucesso, implementamos barreiras de validacao com expressoes regulares para garantir a integridade dos dados. No cadastro e na atualizacao de veiculos, exigimos campos obrigatorios, bloqueamos numeros no campo marca e validamos se a placa possui exatamente 7 caracteres. No modulo de motoristas, bloqueamos numeros no nome, exigimos que a CNH tenha exatamente 11 digitos numericos sem letras e restringimos a classe apenas as categorias validas de A a E. Caso qualquer regra seja violada, a API intercepta a requisicao e devolve o status HTTP 400 (Bad Request). Ja ao consultar um ID inexistente, retornamos o status HTTP 404 (Not Found). Vamos executar esses testes de excecao agora."*
+
+*"Tambem criamos travas para barrar dados invalidos com erro 400. Nos veiculos, bloqueamos numeros na marca, exigimos 7 caracteres na placa e aceitamos apenas os status ATIVO, MANUTENCAO ou INATIVO. Nos motoristas, bloqueamos numeros no nome, exigimos 11 numeros sem letras na CNH e aceitamos apenas classes de A a E. Para IDs que nao existem, retornamos erro 404. Vamos testar esses erros."*
 
 ### [COMANDO NO TERMINAL]
 ```bash
@@ -76,36 +78,33 @@ curl -s -X POST http://localhost:3012/api/veiculos -H "Content-Type: application
 # 2. Erro 400: Tenta cadastrar veiculo com placa fora do padrao de 7 caracteres
 curl -s -X POST http://localhost:3012/api/veiculos -H "Content-Type: application/json" -d '{"marca":"Volvo","placa":"123","modelo":"FH540"}' | jq .
 
-# 3. Erro 400: Tenta cadastrar motorista com numero no nome
+# 3. Erro 400: Tenta cadastrar veiculo com status fora da lista permitida (ATIVO, MANUTENCAO, INATIVO)
+curl -s -X POST http://localhost:3012/api/veiculos -H "Content-Type: application/json" -d '{"marca":"Ford","placa":"ABC1234","modelo":"Transit","status":"QUEBRADO"}' | jq .
+
+# 4. Erro 400: Tenta cadastrar motorista com numero no nome
 curl -s -X POST http://localhost:3012/api/motorista -H "Content-Type: application/json" -d '{"nome":"Carlos 123","cnh":"12345678901","classe":"B"}' | jq .
 
-# 4. Erro 400: Tenta cadastrar motorista com letra na CNH
+# 5. Erro 400: Tenta cadastrar motorista com letra na CNH
 curl -s -X POST http://localhost:3012/api/motorista -H "Content-Type: application/json" -d '{"nome":"Carlos Silva","cnh":"1234567890A","classe":"B"}' | jq .
 
-# 5. Erro 400: Tenta cadastrar motorista com numero na classe
+# 6. Erro 400: Tenta cadastrar motorista com numero na classe
 curl -s -X POST http://localhost:3012/api/motorista -H "Content-Type: application/json" -d '{"nome":"Carlos Silva","cnh":"12345678901","classe":"2"}' | jq .
 
-# 6. Erro 404: Tenta buscar um veiculo e um motorista com IDs inexistentes
+# 7. Erro 404: Tenta buscar um veiculo e um motorista com IDs inexistentes
 curl -s http://localhost:3012/api/veiculos/999 | jq .
 curl -s http://localhost:3012/api/motorista/999 | jq .
 ```
 
 ### Explicacao Tecnica
-O tratamento defensivo nos metodos de criacao e atualizacao do `authcontroller.js` utiliza expressoes regulares como `/\d/.test()` para barrar digitos em campos textuais (`marca` e `nome`), `/^\d{11}$/` para garantir uma CNH estritamente numerica e `/^[A-E]$/i` para validar a categoria de habilitacao. Essas checagens interrompem a execucao com `return res.status(400)` antes de gravar qualquer dado em memoria, enquanto a busca por IDs inexistentes retorna semanticamente `404 Not Found`.
+O tratamento defensivo nos metodos de criacao e atualizacao do `authcontroller.js` utiliza expressoes regulares como `/\d/.test()` para barrar digitos em campos textuais (`marca` e `nome`), `/^\d{11}$/` para garantir uma CNH estritamente numerica e `/^[A-E]$/i` para validar a categoria de habilitacao, alem do metodo `.includes()` para restringir o dominio do status do veiculo. Essas checagens interrompem a execucao com `return res.status(400)` antes de gravar qualquer dado em memoria, enquanto a busca por IDs inexistentes retorna semanticamente `404 Not Found`.
 
 ---
 
-## Etapa 3: Encerramento e Proximos Passos
+## Etapa 4: Auditoria de Infraestrutura, Seguranca e Versionamento (Diferenciais Tecnicos)
 
 ### [O QUE FALAR / EXPLICAR]
-> *"Com isso concluimos a demonstracao da 0a Sprint. Para a proxima etapa do cronograma, vamos integrar os modulos de Rotas de Entrega e Manutencoes, ativar a protecao via token JWT nas rotas privadas e unificar toda a saida dos testes no arquivo oficial de auditoria `resultado_execucao.log`. Obrigado."*
 
----
-
-## Etapa 5: Auditoria de Infraestrutura, Seguranca e Versionamento (Diferenciais Tecnicos)
-
-### [O QUE FALAR / EXPLICAR]
-> *"Para finalizar, destacamos tres pilares tecnicos implementados para garantir a estabilidade e a governanca do projeto. Primeiro, a padronizacao e seguranca na camada de entrada: ativamos o middleware `cors()` no `server.js` para permitir futuras integracoes externas e aplicamos sanitizacao com `.toUpperCase()` nos status e categorias para evitar falhas de consulta por diferenca de caixa alta ou baixa. Segundo, o controle de processos no Linux Debian, utilizando `ps aux` para auditar o PID do servidor ativo em segundo plano e encerrar a execucao de forma limpa. Por fim, mantemos o versionamento no GitHub com commits equilibrados entre os dois integrantes da dupla, conforme exige o cronograma da disciplina."*
+> *"Por fim, destacamos tres cuidados tecnicos: usamos `cors()` e `.toUpperCase()` para padronizar as entradas, gerenciamos o servidor no Linux com `ps aux` e `fuser`, e mantemos os commits equilibrados entre a dupla no GitHub."*
 
 ### [COMANDO NO TERMINAL]
 ```bash
@@ -119,12 +118,9 @@ ps aux | grep "node server.js" | grep -v grep
 fuser -k 3012/tcp
 ```
 
-### Explicacao Tecnica
-A utilizacao do `cors()` habilita o compartilhamento de recursos entre origens diferentes (Cross-Origin Resource Sharing), preparando a API RESTful para o consumo por clientes web externos. Na camada de controle, a normalizacao com `.toUpperCase()` assegura consistencia na comparacao de strings durante os filtros via Query Parameters. No ambito de infraestrutura Debian, o encadeamento `ps aux | grep` filtra a tabela de processos do Kernel para identificar o identificador unico (PID) da aplicacao em execucao, permitindo o gerenciamento seguro do ciclo de vida do servidor na porta **3012**.
-
 ---
 
-## Etapa 4: Encerramento e Proximos Passos
+## Etapa 5: Encerramento e Proximos Passos
 
 ### [O QUE FALAR / EXPLICAR]
-> *"Com isso concluimos a demonstracao da 1a Sprint. Para a proxima etapa do cronograma, vamos integrar os modulos de Rotas de Entrega e Manutencoes, ativar a protecao via token JWT nas rotas privadas e unificar toda a saida dos testes no arquivo oficial de auditoria `resultado_execucao.log`. Obrigado."*
+> *"Essa foi a entrega da 1a Sprint. Na proxima etapa vamos adicionar as rotas de Entregas e Manutencoes, ativar o token JWT e gerar o arquivo `resultado_execucao.log`. Obrigado."*
