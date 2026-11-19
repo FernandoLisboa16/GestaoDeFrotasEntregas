@@ -26,6 +26,11 @@ module.exports = {
             return res.status(400).json({ erro: 'A placa deve conter exatamente 7 caracteres.' });
         }
 
+	const regexPlaca = /^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/;
+        if (!regexPlaca.test(placaFormatada)) {
+            return res.status(400).json({ erro: 'Formato de placa inválido. Use o padrão ABC1234 ou ABC1D23.' });
+        }
+
         if (veiculos.some(v => v.placa === placaFormatada)) {
             return res.status(400).json({ erro: 'Já existe um veículo cadastrado com esta placa.' });
         }
@@ -105,6 +110,10 @@ module.exports = {
             placaFormatada = String(placa).trim().toUpperCase();
             if (placaFormatada.length !== 7) {
                 return res.status(400).json({ erro: 'A placa deve conter exatamente 7 caracteres.' });
+            }
+	    const regexPlaca = /^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/;
+            if (!regexPlaca.test(placaFormatada)) {
+                return res.status(400).json({ erro: 'Formato de placa inválido. Use o padrão ABC1234 ou ABC1D23.' });
             }
             if (veiculos.some(v => v.placa === placaFormatada && v.idVeiculo !== id)) {
                 return res.status(400).json({ erro: 'Já existe um veículo cadastrado com esta placa.' });
