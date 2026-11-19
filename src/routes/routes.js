@@ -7,14 +7,16 @@ const validarJWT = require('../middlewares/validarJWT');
 router.post('/veiculos', controller.criarVeiculo); // Em produção, adicione validarJWT
 router.get('/veiculos', controller.listarVeiculos);
 router.get('/veiculos/:id', controller.buscarVeiculoPorId);
-router.put('/veiculos/:id', controller.atualizarVeiculo); // Corrigido de post para put
+router.put('/veiculos/:id', controller.substituirVeiculo);
+router.patch('/veiculos/:id', controller.atualizarVeiculo);
 router.delete('/veiculos/:id', controller.deletarVeiculo);
 
 // Rotas de motorista
 router.post('/motorista', controller.criarMotorista);
 router.get('/motorista', controller.listarMotorista);
 router.get('/motorista/:id', controller.buscarMotoristaPorId);
-router.put('/motorista/:id', controller.atualizarMotorista);
+router.put('/veiculos/:id', controller.substituirVeiculo);
+router.patch('/veiculos/:id', controller.atualizarVeiculo);
 router.delete('/motorista/:id', controller.deletarMotorista);
 
 module.exports = router;
