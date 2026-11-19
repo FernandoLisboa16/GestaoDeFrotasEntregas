@@ -1,6 +1,3 @@
-Aqui está um modelo completo e estruturado de `README.md` pronto para colar no repositório do seu projeto no GitHub. Ele documenta a API REST de gerenciamento de frotas, os endpoints, as regras de validação e as funções auxiliares em Bash para testes via terminal.
-
-```markdown
 # 🚚 API de Gestão de Frotas
 
 API RESTful desenvolvida em **Node.js** e **Express** para gerenciamento de frotas, permitindo o controle completo (CRUD) de veículos e motoristas com armazenamento em memória e validações de payload.
