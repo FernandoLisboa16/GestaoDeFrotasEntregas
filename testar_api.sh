@@ -1,44 +1,44 @@
 #!/bin/bash
 
-export FROTAS_API_URL="http://localhost:3012/api"
+[TRANSF] export FROTAS_API_URL="http://localhost:3012/api"
 
 # ==========================================
 # FUNÇÕES DO CRUD
 # ==========================================
 
-buscar() {
-    local rota=$1
-    echo ">> GET ${FROTAS_API_URL}${rota}"
-    curl -s -X GET "${FROTAS_API_URL}${rota}" | jq
-    echo -e "\n"
-}
+[FLUXO] buscar() {
+[FLUXO]     local rota=$1
+[FLUXO]     echo ">> GET ${FROTAS_API_URL}${rota}"
+[FLUXO]     curl -s -X GET "${FROTAS_API_URL}${rota}" | jq
+[FLUXO]     echo -e "\n"
+[FLUXO] }
 
-cadastrar() {
-    local rota=$1
-    local payload=$2
-    echo ">> POST ${FROTAS_API_URL}${rota}"
-    curl -s -X POST "${FROTAS_API_URL}${rota}" \
-         -H "Content-Type: application/json" \
-         -d "$payload" | jq
-    echo -e "\n"
-}
+[FLUXO] cadastrar() {
+[FLUXO]     local rota=$1
+[FLUXO]     local payload=$2
+[FLUXO]     echo ">> POST ${FROTAS_API_URL}${rota}"
+[FLUXO]     curl -s -X POST "${FROTAS_API_URL}${rota}" \
+[FLUXO]          -H "Content-Type: application/json" \
+[FLUXO]          -d "$payload" | jq
+[FLUXO]     echo -e "\n"
+[FLUXO] }
 
-substituir() {
-    local rota=$1
-    local payload=$2
-    echo ">> PUT ${FROTAS_API_URL}${rota}"
-    curl -s -X PUT "${FROTAS_API_URL}${rota}" \
-         -H "Content-Type: application/json" \
-         -d "$payload" | jq
-    echo -e "\n"
-}
+[FLUXO] substituir() {
+[FLUXO]     local rota=$1
+[FLUXO]     local payload=$2
+[FLUXO]     echo ">> PUT ${FROTAS_API_URL}${rota}"
+[FLUXO]     curl -s -X PUT "${FROTAS_API_URL}${rota}" \
+[FLUXO]          -H "Content-Type: application/json" \
+[FLUXO]          -d "$payload" | jq
+[FLUXO]     echo -e "\n"
+[FLUXO] }
 
-remover() {
-    local rota=$1
-    echo ">> DELETE ${FROTAS_API_URL}${rota}"
-    curl -s -X DELETE "${FROTAS_API_URL}${rota}" | jq
-    echo -e "\n"
-}
+[FLUXO] remover() {
+[FLUXO]     local rota=$1
+[FLUXO]     echo ">> DELETE ${FROTAS_API_URL}${rota}"
+[FLUXO]     curl -s -X DELETE "${FROTAS_API_URL}${rota}" | jq
+[FLUXO]     echo -e "\n"
+[FLUXO] }
 
 # AVISO!: O código acima deve ser aplicado dentro do arquivo ".bashrc"
 # e logo em seguida executar o arquivo com "source ~/.bashrc"
