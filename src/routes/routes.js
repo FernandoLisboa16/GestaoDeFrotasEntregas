@@ -15,8 +15,8 @@ router.delete('/veiculos/:id', controller.deletarVeiculo);
 router.post('/motorista', controller.criarMotorista);
 router.get('/motorista', controller.listarMotorista);
 router.get('/motorista/:id', controller.buscarMotoristaPorId);
-router.put('/veiculos/:id', controller.substituirVeiculo);
-router.patch('/veiculos/:id', controller.atualizarVeiculo);
+router.put('/motorista/:id', controller.substituirMotorista);
+router.patch('/motorista/:id', controller.atualizarMotorista);
 router.delete('/motorista/:id', controller.deletarMotorista);
 
 module.exports = router;
