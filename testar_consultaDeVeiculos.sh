@@ -1,20 +1,23 @@
 #!/bin/bash
 # teste-api.sh
 clear
-echo "#####################################"
+echo "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 echo "===Testando Cadastro de Veículo...==="
-echo "#####################################"
-curl -X POST http://localhost:3012/api/veiculos \
+echo "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+# [FLUXO] Envia JSON via POST para cadastrar veículo
+curl -s -X POST http://localhost:3012/api/veiculos \
      -H "Content-Type: application/json" \
-     -d '{"marca": "Volkswagen", "placa": "1A2B3C5", "modelo": "Constellation", "status": "ATIVO"}' | jq .
+     -d '{"marca": "Volkswagen", "placa": "ABC1D23", "modelo": "Constellation", "status": "ATIVO"}' | jq .
 echo -e "\n"
 
-echo "###########################################################"
+echo "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 echo "===Testando Consulta de Veículos (Filtro Query Param)...==="
-echo "###########################################################"
-curl -X GET "http://localhost:3012/api/veiculos?status=ATIVO" | jq .
+echo "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+# [FLUXO] Consulta veículos filtrando pelo status ATIVO
+curl -s -X GET "http://localhost:3012/api/veiculos?status=ATIVO" | jq .
 echo -e "\n"
 
-echo "###################################"
+echo "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 echo "===Testes concluido com sucesso!==="
-echo "###################################"
+echo "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+
