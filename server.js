@@ -1,14 +1,14 @@
-[FLUXO] const express = require('express');
-[FLUXO] const routes = require('./src/routes/routes');
-[FLUXO] const cors = require('cors');
-[FLUXO] const app = express();
+/*[FLUXO]*/ const express = require('express');
+/*[FLUXO]*/ const routes = require('./src/routes/routes');
+/*[FLUXO]*/ const cors = require('cors');
+/*[FLUXO]*/ const app = express();
 
-[TRANSF] app.use(express.json());
-[FLUXO] app.use(cors());
+/*[TRANSF]*/ app.use(express.json());
+/*[FLUXO]*/ app.use(cors());
 
-[FLUXO] app.use('/api', routes);
+/*[FLUXO]*/ app.use('/api', routes);
 
-[FLUXO] const PORT = 3012;
-[FLUXO] app.listen(PORT, () => {
-[FLUXO]     console.log(`Servidor rodando na porta ${PORT}`);
-[FLUXO] });
+/*[FLUXO]*/ const PORT = 3012;
+/*[FLUXO]*/ app.listen(PORT, () => {
+/*[FLUXO]*/ 	console.log(`Servidor rodando na porta ${PORT}`);
+/*[FLUXO]*/ });
