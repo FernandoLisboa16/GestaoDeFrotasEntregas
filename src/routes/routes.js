@@ -2,9 +2,10 @@ const express = require('express');
 const router = express.Router();
 const controller = require('../controllers/authcontroller');
 const validarJWT = require('../middlewares/validarJWT');
+const manutencoesRoutes = require('./manutencoesRoutes');
 
 // Rotas de veículos
-router.post('/veiculos', controller.criarVeiculo); // Em produção, adicione validarJWT
+router.post('/veiculos', controller.criarVeiculo);
 router.get('/veiculos', controller.listarVeiculos);
 router.get('/veiculos/:id', controller.buscarVeiculoPorId);
 router.put('/veiculos/:id', controller.substituirVeiculo);
@@ -19,4 +20,8 @@ router.put('/motorista/:id', controller.substituirMotorista);
 router.patch('/motorista/:id', controller.atualizarMotorista);
 router.delete('/motorista/:id', controller.deletarMotorista);
 
+// Rotas de manutenções
+router.use('/manutencoes', manutencoesRoutes);
+
 module.exports = router;
+

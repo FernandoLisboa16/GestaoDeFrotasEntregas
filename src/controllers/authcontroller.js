@@ -275,6 +275,8 @@ module.exports = {
 
         const [removido] = motorista.splice(index, 1);
         return res.status(200).json({ mensagem: 'Motorista removido com sucesso.', motorista: removido });
-    }
-};
+    },
 
+    veiculos,
+    motorista
+};
