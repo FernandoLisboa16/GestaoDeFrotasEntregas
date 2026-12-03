@@ -1,14 +1,17 @@
-const express = require('express');
-const routes = require('./src/routes/routes');
-const cors = require('cors');
-const app = express();
+const authRoutes = require("./src/auth/authRoutes");
+const { verificarToken } = require("./src/auth/jwtMiddleware");
+/*[FLUXO]*/ const express = require('express');
+/*[FLUXO]*/ const routes = require('./src/routes/routes');
+/*[FLUXO]*/ const cors = require('cors');
+/*[FLUXO]*/ const app = express();
 
-app.use(express.json());
-app.use(cors());
+/*[TRANSF]*/ app.use(express.json());
+app.use("/api/auth", authRoutes);
+/*[FLUXO]*/ app.use(cors());
 
-app.use('/api', routes);
+/*[FLUXO]*/ app.use('/api', routes);
 
-const PORT = 3012;
-app.listen(PORT, () => {
-console.log(`Servidor rodando na porta ${PORT}`);
-});
+/*[FLUXO]*/ const PORT = 3012;
+/*[FLUXO]*/ app.listen(PORT, () => {
+/*[FLUXO]*/ 	console.log(`Servidor rodando na porta ${PORT}`);
+/*[FLUXO]*/ });

@@ -1,0 +1,9 @@
+nome,cnh,categoria_cnh,status,viagens,avaliacao
+Carlos Silva,12345678901,E,ATIVO,48,4.9
+Marcos Souza,23456789012,E,ATIVO,42,4.8
+Roberto Lima,34567890123,E,ATIVO,39,4.7
+Andre Santos,45678901234,D,ATIVO,35,4.9
+Fernando Costa,56789012345,E,FERIAS,31,4.6
+Juliano Mendes,67890123456,C,ATIVO,27,4.8
+Ricardo Almeida,78901234567,E,AFASTADO,19,4.5
+Thiago Oliveira,89012345678,D,ATIVO,33,4.9

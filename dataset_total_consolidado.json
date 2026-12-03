@@ -1,0 +1,217 @@
+{
+  "geradoEm": "2026-12-03T16:34:05.597Z",
+  "resumo": {
+    "totalRegistros": 26,
+    "veiculos": 2,
+    "motoristas": 8,
+    "manutencoes": 7,
+    "entregasAnalitico": 9
+  },
+  "dados": {
+    "veiculos": [
+      {
+        "idVeiculo": 2,
+        "marca": "Fiat",
+        "placa": "XYZ9876",
+        "modelo": "Fiorino",
+        "status": "MANUTENÇÃO"
+      },
+      {
+        "idVeiculo": 3,
+        "marca": "Ford",
+        "placa": "ABC1234",
+        "modelo": "Transit",
+        "status": "ATIVO"
+      }
+    ],
+    "motoristas": [
+      {
+        "nome": "Carlos Silva",
+        "cnh": "12345678901",
+        "categoria_cnh": "E",
+        "status": "ATIVO",
+        "viagens": "48",
+        "avaliacao": "4.9"
+      },
+      {
+        "nome": "Marcos Souza",
+        "cnh": "23456789012",
+        "categoria_cnh": "E",
+        "status": "ATIVO",
+        "viagens": "42",
+        "avaliacao": "4.8"
+      },
+      {
+        "nome": "Roberto Lima",
+        "cnh": "34567890123",
+        "categoria_cnh": "E",
+        "status": "ATIVO",
+        "viagens": "39",
+        "avaliacao": "4.7"
+      },
+      {
+        "nome": "Andre Santos",
+        "cnh": "45678901234",
+        "categoria_cnh": "D",
+        "status": "ATIVO",
+        "viagens": "35",
+        "avaliacao": "4.9"
+      },
+      {
+        "nome": "Fernando Costa",
+        "cnh": "56789012345",
+        "categoria_cnh": "E",
+        "status": "FERIAS",
+        "viagens": "31",
+        "avaliacao": "4.6"
+      },
+      {
+        "nome": "Juliano Mendes",
+        "cnh": "67890123456",
+        "categoria_cnh": "C",
+        "status": "ATIVO",
+        "viagens": "27",
+        "avaliacao": "4.8"
+      },
+      {
+        "nome": "Ricardo Almeida",
+        "cnh": "78901234567",
+        "categoria_cnh": "E",
+        "status": "AFASTADO",
+        "viagens": "19",
+        "avaliacao": "4.5"
+      },
+      {
+        "nome": "Thiago Oliveira",
+        "cnh": "89012345678",
+        "categoria_cnh": "D",
+        "status": "ATIVO",
+        "viagens": "33",
+        "avaliacao": "4.9"
+      }
+    ],
+    "manutencoes": [
+      {
+        "placa": "GHI-9012",
+        "tipo_servico": "Retifica de Motor e Turbina",
+        "prioridade": "CRITICA",
+        "status": "EM_ANDAMENTO",
+        "custo_estimado": "34200.00",
+        "data_registro": "2026-12-01"
+      },
+      {
+        "placa": "PQR-1122",
+        "tipo_servico": "Troca de Embreagem e Cambio",
+        "prioridade": "ALTA",
+        "status": "AGUARDANDO_PECA",
+        "custo_estimado": "19800.00",
+        "data_registro": "2026-12-02"
+      },
+      {
+        "placa": "ABC-1234",
+        "tipo_servico": "Revisao Preventiva 140k km",
+        "prioridade": "MEDIA",
+        "status": "CONCLUIDA",
+        "custo_estimado": "18500.00",
+        "data_registro": "2026-11-28"
+      },
+      {
+        "placa": "STU-3344",
+        "tipo_servico": "Sistema de Freios ABS e Suspensao",
+        "prioridade": "CRITICA",
+        "status": "EM_ANDAMENTO",
+        "custo_estimado": "15400.00",
+        "data_registro": "2026-12-03"
+      },
+      {
+        "placa": "DEF-5678",
+        "tipo_servico": "Alinhamento Balanceamento e Pneus",
+        "prioridade": "BAIXA",
+        "status": "CONCLUIDA",
+        "custo_estimado": "12300.00",
+        "data_registro": "2026-11-25"
+      },
+      {
+        "placa": "JKL-3456",
+        "tipo_servico": "Injecao Eletronica e Filtros",
+        "prioridade": "MEDIA",
+        "status": "PENDENTE",
+        "custo_estimado": "8900.00",
+        "data_registro": "2026-12-03"
+      },
+      {
+        "placa": "YZA-7788",
+        "tipo_servico": "Alternador e Chicote Eletrico",
+        "prioridade": "ALTA",
+        "status": "PENDENTE",
+        "custo_estimado": "7100.00",
+        "data_registro": "2026-12-02"
+      }
+    ],
+    "analitico": [
+      {
+        "\"ID_VEICULO\"": "2",
+        "\"MARCA\"": "\"Fiat\"",
+        "\"PLACA\"": "\"XYZ9876\"",
+        "\"MODELO\"": "\"Fiorino\"",
+        "\"STATUS\"": "\"MANUTENÇÃO\""
+      },
+      {
+        "\"ID_VEICULO\"": "3",
+        "\"MARCA\"": "\"Ford\"",
+        "\"PLACA\"": "\"ABC1234\"",
+        "\"MODELO\"": "\"Transit\"",
+        "\"STATUS\"": "\"ATIVO\""
+      },
+      {
+        "\"ID_VEICULO\"": "4",
+        "\"MARCA\"": "\"Scania\"",
+        "\"PLACA\"": "\"RTX3050\"",
+        "\"MODELO\"": "\"F540\"",
+        "\"STATUS\"": "\"INATIVO\""
+      },
+      {
+        "\"ID_VEICULO\"": "5",
+        "\"MARCA\"": "\"Volvo\"",
+        "\"PLACA\"": "\"RTX5090\"",
+        "\"MODELO\"": "\"F533\"",
+        "\"STATUS\"": "\"ATIVO\""
+      },
+      {
+        "\"ID_VEICULO\"": "6",
+        "\"MARCA\"": "\"Scania\"",
+        "\"PLACA\"": "\"RTX3051\"",
+        "\"MODELO\"": "\"F540\"",
+        "\"STATUS\"": "\"INATIVO\""
+      },
+      {
+        "\"ID_VEICULO\"": "7",
+        "\"MARCA\"": "\"Scania\"",
+        "\"PLACA\"": "\"RTX3055\"",
+        "\"MODELO\"": "\"F540\"",
+        "\"STATUS\"": "\"INATIVO\""
+      },
+      {
+        "\"ID_VEICULO\"": "8",
+        "\"MARCA\"": "\"Scania\"",
+        "\"PLACA\"": "\"RTX2055\"",
+        "\"MODELO\"": "\"F540\"",
+        "\"STATUS\"": "\"INATIVO\""
+      },
+      {
+        "\"ID_VEICULO\"": "9",
+        "\"MARCA\"": "\"Scania\"",
+        "\"PLACA\"": "\"RTX2014\"",
+        "\"MODELO\"": "\"F540\"",
+        "\"STATUS\"": "\"INATIVO\""
+      },
+      {
+        "\"ID_VEICULO\"": "10",
+        "\"MARCA\"": "\"Scania\"",
+        "\"PLACA\"": "\"RTX2674\"",
+        "\"MODELO\"": "\"F540\"",
+        "\"STATUS\"": "\"INATIVO\""
+      }
+    ]
+  }
+}
