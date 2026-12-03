@@ -1,14 +1,24 @@
-/*[FLUXO]*/ const express = require('express');
-/*[FLUXO]*/ const routes = require('./src/routes/routes');
-/*[FLUXO]*/ const cors = require('cors');
-/*[FLUXO]*/ const app = express();
+// [FLUXO] Importação das dependências e roteadores da API
+const express = require('express');
+const routes = require('./src/routes/routes');
+const cors = require('cors');
+const app = express();
 
-/*[TRANSF]*/ app.use(express.json());
-/*[FLUXO]*/ app.use(cors());
+// [TRANSF] Middlewares de parsing JSON e controle de origem (CORS)
+app.use(express.json());
+app.use(cors());
 
-/*[FLUXO]*/ app.use('/api', routes);
+// [FLUXO] Direcionamento das requisições para o barramento principal /api
+app.use('/api', routes);
 
-/*[FLUXO]*/ const PORT = 3012;
-/*[FLUXO]*/ app.listen(PORT, () => {
-/*[FLUXO]*/ 	console.log(`Servidor rodando na porta ${PORT}`);
-/*[FLUXO]*/ });
+// [ERRO] Tratamento global para rotas não encontradas (HTTP 404)
+app.use((req, res) => {
+    res.status(404).json({ erro: 'Rota não encontrada na API.' });
+});
+
+// [FLUXO] Inicialização do servidor HTTP na porta 3012
+const PORT = 3012;
+app.listen(PORT, () => {
+    console.log(`Servidor rodando na porta ${PORT}`);
+});
+
