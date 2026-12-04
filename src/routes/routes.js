@@ -1,9 +1,11 @@
 const express = require('express');
 const router = express.Router();
+
+// ==========================================
+// ROTAS PRINCIPAIS
+// ==========================================
 const controller = require('../controllers/authcontroller');
 const validarJWT = require('../middlewares/validarJWT');
-const manutencoesRoutes = require('./manutencoesRoutes');
-const rotasRoutes = require('./rotasRoutes');
 
 // Rotas de veículos
 router.post('/veiculos', controller.criarVeiculo);
@@ -22,8 +24,35 @@ router.patch('/motorista/:id', controller.atualizarMotorista);
 router.delete('/motorista/:id', controller.deletarMotorista);
 
 // Rotas de manutenções e entregas
-router.use('/manutencoes', manutencoesRoutes);
-router.use('/rotas', rotasRoutes);
+
+
+
+// ==========================================
+// ROTAS DE MANUTENÇÕES
+// ==========================================
+const manutencoesController = require('../controllers/manutencoesController');
+
+router.post('/manutencoes', manutencoesController.criarManutencao);
+router.get('/manutencoes', manutencoesController.listarManutencoes);
+router.get('/manutencoes/:id', manutencoesController.buscarManutencaoPorId);
+router.put('/manutencoes/:id', manutencoesController.substituirManutencao);
+router.patch('/manutencoes/:id', manutencoesController.atualizarManutencao);
+router.delete('/manutencoes/:id', manutencoesController.deletarManutencao);
+
+
+
+// ==========================================
+// ROTAS DE ROTAS/ENTREGAS
+// ==========================================
+const rotasController = require('../controllers/rotasController');
+
+router.post('/rotas', rotasController.criarRota);
+router.get('/rotas', rotasController.listarRotas);
+router.get('/rotas/:id', rotasController.buscarRotaPorId);
+router.put('/rotas/:id', rotasController.substituirRota);
+router.patch('/rotas/:id', rotasController.atualizarRota);
+router.delete('/rotas/:id', rotasController.deletarRota);
+
+
 
 module.exports = router;
-
