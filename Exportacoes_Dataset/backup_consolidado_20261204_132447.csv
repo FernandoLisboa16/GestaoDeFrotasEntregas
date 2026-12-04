@@ -1,0 +1,12 @@
+entidade,identificador,nome_descricao,categoria_tipo,status,metrica_principal,valor_financeiro
+"VEICULO","ABC1234","Transit","Frota","ATIVO","0 km","0.00"
+"VEICULO","XYZ9876","Fiorino","Frota","MANUTENÇÃO","0 km","0.00"
+"MOTORISTA","12345678901","Carlos Silva","CNH E","ATIVO","48 viagens","0.00"
+"MOTORISTA","23456789012","Marcos Souza","CNH E","ATIVO","42 viagens","0.00"
+"MOTORISTA","34567890123","Roberto Lima","CNH E","ATIVO","39 viagens","0.00"
+"MOTORISTA","45678901234","Andre Santos","CNH D","ATIVO","35 viagens","0.00"
+"MOTORISTA","56789012345","Fernando Costa","CNH E","FERIAS","31 viagens","0.00"
+"MOTORISTA","67890123456","Juliano Mendes","CNH C","ATIVO","27 viagens","0.00"
+"MOTORISTA","78901234567","Ricardo Almeida","CNH E","AFASTADO","19 viagens","0.00"
+"MOTORISTA","89012345678","Thiago Oliveira","CNH D","ATIVO","33 viagens","0.00"
+"MANUTENCAO","N/A","Servico","MEDIA","EM ESPERA","2026-12-03","450.50"
