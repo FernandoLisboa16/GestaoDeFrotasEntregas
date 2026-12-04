@@ -1,0 +1,4 @@
+entidade,identificador,nome_descricao,categoria_tipo,status,metrica_principal,valor_financeiro
+"VEICULO","XYZ9876","Fiorino","Frota","MANUTENÇÃO","0 km","0.00"
+"VEICULO","ABC1D23","Constellation","Frota","ATIVO","0 km","0.00"
+"VEICULO","ABC1234","Transit","Frota","ATIVO","0 km","0.00"

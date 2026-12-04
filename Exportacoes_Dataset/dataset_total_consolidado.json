@@ -1,27 +1,20 @@
 {
-  "geradoEm": "2026-12-03T16:35:35.797Z",
+  "geradoEm": "2026-12-04T15:48:06.979Z",
   "pastaDestino": "/home/fernando.lisboa/GestaoDeFrotasEntregas/Exportacoes_Dataset",
   "resumo": {
-    "totalRegistros": 26,
-    "veiculos": 2,
+    "totalRegistros": 16,
+    "veiculos": 1,
     "motoristas": 8,
     "manutencoes": 7,
-    "entregasAnalitico": 9
+    "entregasAnalitico": 0
   },
   "dados": {
     "veiculos": [
       {
-        "idVeiculo": 2,
-        "marca": "Fiat",
-        "placa": "XYZ9876",
-        "modelo": "Fiorino",
-        "status": "MANUTENÇÃO"
-      },
-      {
-        "idVeiculo": 3,
-        "marca": "Ford",
-        "placa": "ABC1234",
-        "modelo": "Transit",
+        "idVeiculo": 1,
+        "marca": "Volkswagen",
+        "placa": "ABC1D23",
+        "modelo": "Constellation",
         "status": "ATIVO"
       }
     ],
@@ -149,70 +142,6 @@
         "data_registro": "2026-12-02"
       }
     ],
-    "analitico": [
-      {
-        "\"ID_VEICULO\"": "2",
-        "\"MARCA\"": "\"Fiat\"",
-        "\"PLACA\"": "\"XYZ9876\"",
-        "\"MODELO\"": "\"Fiorino\"",
-        "\"STATUS\"": "\"MANUTENÇÃO\""
-      },
-      {
-        "\"ID_VEICULO\"": "3",
-        "\"MARCA\"": "\"Ford\"",
-        "\"PLACA\"": "\"ABC1234\"",
-        "\"MODELO\"": "\"Transit\"",
-        "\"STATUS\"": "\"ATIVO\""
-      },
-      {
-        "\"ID_VEICULO\"": "4",
-        "\"MARCA\"": "\"Scania\"",
-        "\"PLACA\"": "\"RTX3050\"",
-        "\"MODELO\"": "\"F540\"",
-        "\"STATUS\"": "\"INATIVO\""
-      },
-      {
-        "\"ID_VEICULO\"": "5",
-        "\"MARCA\"": "\"Volvo\"",
-        "\"PLACA\"": "\"RTX5090\"",
-        "\"MODELO\"": "\"F533\"",
-        "\"STATUS\"": "\"ATIVO\""
-      },
-      {
-        "\"ID_VEICULO\"": "6",
-        "\"MARCA\"": "\"Scania\"",
-        "\"PLACA\"": "\"RTX3051\"",
-        "\"MODELO\"": "\"F540\"",
-        "\"STATUS\"": "\"INATIVO\""
-      },
-      {
-        "\"ID_VEICULO\"": "7",
-        "\"MARCA\"": "\"Scania\"",
-        "\"PLACA\"": "\"RTX3055\"",
-        "\"MODELO\"": "\"F540\"",
-        "\"STATUS\"": "\"INATIVO\""
-      },
-      {
-        "\"ID_VEICULO\"": "8",
-        "\"MARCA\"": "\"Scania\"",
-        "\"PLACA\"": "\"RTX2055\"",
-        "\"MODELO\"": "\"F540\"",
-        "\"STATUS\"": "\"INATIVO\""
-      },
-      {
-        "\"ID_VEICULO\"": "9",
-        "\"MARCA\"": "\"Scania\"",
-        "\"PLACA\"": "\"RTX2014\"",
-        "\"MODELO\"": "\"F540\"",
-        "\"STATUS\"": "\"INATIVO\""
-      },
-      {
-        "\"ID_VEICULO\"": "10",
-        "\"MARCA\"": "\"Scania\"",
-        "\"PLACA\"": "\"RTX2674\"",
-        "\"MODELO\"": "\"F540\"",
-        "\"STATUS\"": "\"INATIVO\""
-      }
-    ]
+    "analitico": []
   }
 }
