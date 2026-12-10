@@ -1,21 +1,28 @@
 {
-  "geradoEm": "2026-12-04T15:48:06.979Z",
+  "geradoEm": "2026-12-04T16:24:47.688Z",
   "pastaDestino": "/home/fernando.lisboa/GestaoDeFrotasEntregas/Exportacoes_Dataset",
   "resumo": {
-    "totalRegistros": 16,
-    "veiculos": 1,
+    "totalRegistros": 11,
+    "veiculos": 2,
     "motoristas": 8,
-    "manutencoes": 7,
+    "manutencoes": 1,
     "entregasAnalitico": 0
   },
   "dados": {
     "veiculos": [
       {
-        "idVeiculo": 1,
-        "marca": "Volkswagen",
-        "placa": "ABC1D23",
-        "modelo": "Constellation",
+        "idVeiculo": 2,
+        "marca": "Ford",
+        "placa": "ABC1234",
+        "modelo": "Transit",
         "status": "ATIVO"
+      },
+      {
+        "idVeiculo": 3,
+        "marca": "Fiat",
+        "placa": "XYZ9876",
+        "modelo": "Fiorino",
+        "status": "MANUTENÇÃO"
       }
     ],
     "motoristas": [
@@ -86,60 +93,11 @@
     ],
     "manutencoes": [
       {
-        "placa": "GHI-9012",
-        "tipo_servico": "Retifica de Motor e Turbina",
-        "prioridade": "CRITICA",
-        "status": "EM_ANDAMENTO",
-        "custo_estimado": "34200.00",
-        "data_registro": "2026-12-01"
-      },
-      {
-        "placa": "PQR-1122",
-        "tipo_servico": "Troca de Embreagem e Cambio",
-        "prioridade": "ALTA",
-        "status": "AGUARDANDO_PECA",
-        "custo_estimado": "19800.00",
-        "data_registro": "2026-12-02"
-      },
-      {
-        "placa": "ABC-1234",
-        "tipo_servico": "Revisao Preventiva 140k km",
-        "prioridade": "MEDIA",
-        "status": "CONCLUIDA",
-        "custo_estimado": "18500.00",
-        "data_registro": "2026-11-28"
-      },
-      {
-        "placa": "STU-3344",
-        "tipo_servico": "Sistema de Freios ABS e Suspensao",
-        "prioridade": "CRITICA",
-        "status": "EM_ANDAMENTO",
-        "custo_estimado": "15400.00",
-        "data_registro": "2026-12-03"
-      },
-      {
-        "placa": "DEF-5678",
-        "tipo_servico": "Alinhamento Balanceamento e Pneus",
-        "prioridade": "BAIXA",
-        "status": "CONCLUIDA",
-        "custo_estimado": "12300.00",
-        "data_registro": "2026-11-25"
-      },
-      {
-        "placa": "JKL-3456",
-        "tipo_servico": "Injecao Eletronica e Filtros",
-        "prioridade": "MEDIA",
-        "status": "PENDENTE",
-        "custo_estimado": "8900.00",
-        "data_registro": "2026-12-03"
-      },
-      {
-        "placa": "YZA-7788",
-        "tipo_servico": "Alternador e Chicote Eletrico",
-        "prioridade": "ALTA",
-        "status": "PENDENTE",
-        "custo_estimado": "7100.00",
-        "data_registro": "2026-12-02"
+        "idManutencao": 2,
+        "idVeiculo": 1,
+        "manutencao": "Troca de óleo e filtros",
+        "custo": 450.5,
+        "status": "EM ESPERA"
       }
     ],
     "analitico": []
