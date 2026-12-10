@@ -1,0 +1,6 @@
+id_motorista,id_veiculo,origem,destino,data_inicio,data_fim,status
+1,1,Maua - SP,Santos - SP,2026-12-10,2026-12-11,ENTREGUE
+2,2,Sao Paulo - SP,Campinas - SP,2026-12-10,2026-12-10,EM ROTA
+3,3,Guarulhos - SP,Curitiba - PR,2026-12-11,2026-12-12,PENDENTE
+4,4,Santo Andre - SP,Rio de Janeiro - RJ,2026-12-11,2026-12-12,EM ROTA
+5,5,Ribeirao Preto - SP,Belo Horizonte - MG,2026-12-12,2026-12-13,PENDENTE
