@@ -53,6 +53,33 @@ router.put('/rotas/:id', rotasController.substituirRota);
 router.patch('/rotas/:id', rotasController.atualizarRota);
 router.delete('/rotas/:id', rotasController.deletarRota);
 
+// ==========================================
+// ROTAS DE AUTENTICAÇÃO JWT
+// ==========================================
+const jwt = require('jsonwebtoken');
+const JWT_SECRET = process.env.JWT_SECRET || 'frotas_genesis_secret_key_2026';
+
+router.post('/auth/login', (req, res) => {
+    const { email, senha } = req.body || {};
+
+    if (email === 'admin@frotas.com' && senha === '123456') {
+        const token = jwt.sign(
+            { email, perfil: 'ADMIN' },
+            JWT_SECRET,
+            { expiresIn: '2h' }
+        );
+        return res.status(200).json({ mensagem: 'Login realizado com sucesso.', token });
+    }
+
+    return res.status(401).json({ erro: 'Credenciais inválidas.' });
+});
+
+router.get('/auth/perfil', validarJWT, (req, res) => {
+    return res.status(200).json({
+        mensagem: 'Acesso autorizado à rota protegida!',
+        usuario: req.usuario
+    });
+});
 
 
 module.exports = router;
